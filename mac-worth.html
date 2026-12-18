@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>你真的需要一台 MacBook 吗？· 适配度测试</title>
+  <style>
+    :root {
+      --bg-dark: #111318;
+      --card-dark: #1a1d24;
+      --border-dark: #2a2f3a;
+      --input-dark: #14171d;
+      --text-main: #f3f4f6;
+      --text-sub: #9ca3af;
+      --accent: #4f7cff;
+      --accent-soft: rgba(79, 124, 255, 0.14);
+      --danger: #f87171;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    body.report-mode {
+      background: #f2f5f9;
+      color: #1f2937;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 16px 40px;
+    }
+
+    /* 顶部导航 */
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-dark);
+      margin-bottom: 22px;
+    }
+
+    .logo-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .topbar-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    /* 头部标语 */
+    .hero-header {
+      margin-bottom: 22px;
+    }
+
+    .hero-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+
+    /* 暗色模块卡片 */
+    .section-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .section-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .section-name {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #e5e7eb;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      background: var(--input-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .text-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* 心理缓冲提示框 */
+    .buffer-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    /* 双列大卡片按钮 */
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .option-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .option-btn {
+      background: var(--input-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 11px 10px;
+      color: #d1d5db;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+    }
+
+    .option-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* 顶部重置提示栏 */
+    .reset-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0 14px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .reset-btn {
+      flex-shrink: 0;
+      background: transparent;
+      border: 1px solid var(--border-dark);
+      color: #e5e7eb;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    /* 实时预览门控卡片 */
+    .preview-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      margin-bottom: 14px;
+    }
+
+    .preview-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .preview-score-placeholder {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .preview-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .preview-rows {
+      border-top: 1px dashed var(--border-dark);
+      padding-top: 12px;
+      margin-bottom: 16px;
+    }
+
+    .preview-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      padding: 5px 0;
+      color: var(--text-sub);
+    }
+
+    .preview-row strong {
+      color: #f3f4f6;
+    }
+
+    .gate-tip {
+      font-size: 12.5px;
+      color: var(--danger);
+      margin-bottom: 8px;
+      min-height: 18px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .disclaimer-mini {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 10px;
+    }
+
+    /* 公式折叠面板 */
+    .accordion {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .accordion-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #e5e7eb;
+      padding: 15px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .accordion-header span {
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 16px 16px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.7;
+    }
+
+    .accordion.open .accordion-body {
+      display: block;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: #6b7280;
+      line-height: 1.8;
+    }
+
+    /* ================= 浅色报告页（适配截图分享） ================= */
+    #reportView {
+      display: none;
+      padding-top: 16px;
+    }
+
+    .report-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .report-nav-btn {
+      background: #fff;
+      border: 1px solid #dbe2ea;
+      color: #374151;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .report-hero {
+      background: linear-gradient(135deg, #132240 0%, #1d3563 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(19, 34, 64, 0.16);
+    }
+
+    .report-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .report-eyebrow {
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: #93c5fd;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .report-main-title {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .report-sub {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .score-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .score-label {
+      font-size: 11.5px;
+      color: #bfdbfe;
+    }
+
+    .score-val {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 2px 0 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .score-note {
+      font-size: 10.5px;
+      color: #94a3b8;
+      margin-top: 6px;
+    }
+
+    .quote-bar {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+      color: #e0f2fe;
+      font-weight: 500;
+    }
+
+    /* 三宫格数据 */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .metric-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      border: 1px solid #e5ebf2;
+    }
+
+    .metric-label {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .metric-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .metric-sub {
+      font-size: 10.5px;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+
+    /* 报告内容卡片 */
+    .report-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      border: 1px solid #e5ebf2;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .report-card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .report-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .report-card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .report-p {
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    .report-p:last-child {
+      margin-bottom: 0;
+    }
+
+    .kv-list {
+      margin-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 10px;
+    }
+
+    .kv-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 6px 0;
+      color: #64748b;
+    }
+
+    .kv-item strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .report-footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-top: 18px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ==================== 填写页（深色模式） ==================== -->
+    <div id="formView">
+      <div class="topbar">
+        <div class="logo-badge">⌘</div>
+        <div class="topbar-title">MacBook 适配度测试</div>
+      </div>
+
+      <div class="hero-header">
+        <div class="hero-tag">MAC / LIFE · 你的购机冷静账本</div>
+        <h1 class="hero-title">这台 MacBook，<span>值得买吗？</span></h1>
+        <p class="hero-desc">预算有数字，吃灰有成本，情绪也值得被看见。把这三个问题，放在同一本账里。</p>
+      </div>
+
+      <!-- 模块 01 -->
+      <div class="section-card">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <span class="section-name">预算与苹果生态</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="budgetInput">计划购机预算（人民币）</label>
+          <input
+            id="budgetInput"
+            class="text-input"
+            type="number"
+            inputmode="numeric"
+            placeholder="例如 8000"
+          />
+          <p class="field-hint">填写你愿意为这台电脑掏出的总预算（含拓展坞、AppleCare 等）。</p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">你目前已有（或打算买）的苹果设备（可多选）</label>
+          <div class="option-grid cols-3" id="ecoGroup">
+            <div class="option-btn active" data-val="iphone">iPhone</div>
+            <div class="option-btn" data-val="ipad">iPad</div>
+            <div class="option-btn" data-val="airpods">AirPods</div>
+            <div class="option-btn" data-val="watch">Apple Watch</div>
+            <div class="option-btn" data-val="none">完全没有</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">你手头现役电脑的状态</label>
+          <div class="option-grid" data-single="pcStatus">
+            <div class="option-btn" data-val="no_pc">目前没有电脑</div>
+            <div class="option-btn active" data-val="old_pc">老旧卡顿想换新</div>
+            <div class="option-btn" data-val="has_win">有高性能台式/游戏本</div>
+            <div class="option-btn" data-val="company_pc">公司已发主力机</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 模块 02 -->
+      <div class="section-card">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <span class="section-name">真实使用场景</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">过去半年你用电脑最高频的场景</label>
+          <div class="option-grid" data-single="usage">
+            <div class="option-btn active" data-val="office">文字 / PPT / 网页追剧</div>
+            <div class="option-btn" data-val="dev">编程 / 开发 / 终端运维</div>
+            <div class="option-btn" data-val="creative">视频剪辑 / 设计 / 音频</div>
+            <div class="option-btn" data-val="gaming">3A 大作 / 网游电竞</div>
+            <div class="option-btn" data-val="legacy">财务 / CAD / 政企网银</div>
+            <div class="option-btn" data-val="study">考研 / 考公 / 写论文</div>
+          </div>
+          <div class="buffer-box">
+            请按“过去半年的真实习惯”勾选，去掉“买完后我就开始学剪辑/学编程”的幻想。这只用于评估吃灰概率，不代表你的学习能力。
+          </div>
+        </div>
+      </div>
+
+      <!-- 模块 03 -->
+      <div class="section-card">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <span class="section-name">移动体验与折腾耐受度</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">背着电脑出门的频率</label>
+          <div class="option-grid" data-single="mobility">
+            <div class="option-btn" data-val="desk">几乎不带（常放桌上）</div>
+            <div class="option-btn active" data-val="sometimes">每周 1~3 次</div>
+            <div class="option-btn" data-val="daily">几乎每天通勤背着</div>
+            <div class="option-btn" data-val="nomad">高频出差 / 咖啡馆</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">对续航、静音、开盖即用的执念</label>
+          <div class="option-grid cols-3" data-single="silence">
+            <div class="option-btn" data-val="low">无所谓</div>
+            <div class="option-btn active" data-val="mid">比较在意</div>
+            <div class="option-btn" data-val="high">极度敏感</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">面对新系统（快捷键/软件逻辑改变）的态度</label>
+          <div class="option-grid" data-single="tolerance">
+            <div class="option-btn" data-val="high">乐于折腾新系统</div>
+            <div class="option-btn active" data-val="mid">别耽误干活就行</div>
+            <div class="option-btn" data-val="low">别折腾我，想直接用</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">说句大实话，你想买它最大的动力是？</label>
+          <div class="option-grid" data-single="motivation">
+            <div class="option-btn" data-val="prod">纯干活/赚钱工具</div>
+            <div class="option-btn active" data-val="both">颜值和实用都想要</div>
+            <div class="option-btn" data-val="looks">主要馋颜值和氛围感</div>
+            <div class="option-btn" data-val="impulse">刷推荐突然上头</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 重置栏 -->
+      <div class="reset-bar">
+        <span>已预设常见默认值，请按实际情况微调。数据纯本地计算，不会上传。</span>
+        <button class="reset-btn" id="resetBtn">重新填写</button>
+      </div>
+
+      <!-- 底部实时预览 + 门控 -->
+      <div class="preview-card">
+        <div class="preview-title">你的 MacBook 适配度</div>
+        <div class="preview-score-placeholder" id="previewScore">—</div>
+        <div class="preview-badge">趣味适配指数 · 非百分制</div>
+
+        <div class="preview-rows">
+          <div class="preview-row">
+            <span>当前生态联动加成</span>
+            <strong id="previewEco">+0.06</strong>
+          </div>
+          <div class="preview-row">
+            <span>预估软件踩坑风险</span>
+            <strong id="previewRisk">较低</strong>
+          </div>
+          <div class="preview-row">
+            <span>买后吃灰概率</span>
+            <strong id="previewDust">填写预算后解锁</strong>
+          </div>
+        </div>
+
+        <div class="gate-tip" id="gateTip">填写购机预算后，即可生成完整报告</div>
+        <button class="submit-btn" id="submitBtn" disabled>查看我的完整报告</button>
+        <p class="disclaimer-mini">根据你的填写即时计算；仅供买前冷静参考，千金难买你乐意。</p>
+      </div>
+
+      <!-- 公式说明折叠面板 -->
+      <div class="accordion" id="formulaAccordion">
+        <button class="accordion-header" type="button">
+          <span>+</span> 这个适配指数是怎么计算的？
+        </button>
+        <div class="accordion-body">
+          模型以 <strong>1.00</strong> 为“推荐入手基准线”，综合五个维度动态加权：<br />
+          1. <strong>核心场景基础分</strong>：开发、剪辑等 macOS 优势领域基准更高；网游、CAD/网银等 Windows 强绑定场景会触发大幅扣分。<br />
+          2. <strong>生态联动加成</strong>：iPhone/iPad/AirPods 的隔空投送与接力体验会显著拉高日常爽感。<br />
+          3. <strong>移动与续航权重</strong>：MacBook 的核心护城河是离电性能与静音，常年放桌上插电会拉低性价比。<br />
+          4. <strong>系统适应与预算校验</strong>：结合折腾耐受度、现役电脑重叠度及预算合理性，同步推算出“吃灰概率”。
+        </div>
+      </div>
+
+      <div class="footer-note">
+        MacBook 适配度测试 · 趣味自我参考<br />
+        工具服务于生活，买与不买都不定义你的生产力。
+      </div>
+    </div>
+
+    <!-- ==================== 报告页（浅色卡片模式，适合截图） ==================== -->
+    <div id="reportView">
+      <div class="report-nav">
+        <button class="report-nav-btn" id="backBtn">← 返回微调</button>
+        <button class="report-nav-btn" id="retestBtn">再测一次</button>
+      </div>
+
+      <div class="report-hero">
+        <div class="report-hero-top">
+          <div>
+            <div class="report-eyebrow">MAC / LIFE · 本次购机账本</div>
+            <div class="report-main-title">你的 MacBook 适配报告</div>
+            <div class="report-sub">把预算、真实场景与生态爽感放在一起，算出这笔钱到底值不值。</div>
+          </div>
+          <div class="score-box">
+            <div class="score-label">综合适配指数</div>
+            <div class="score-val" id="repScore">0.00</div>
+            <div class="score-pill" id="repBadge">评估中</div>
+            <div class="score-note">趣味指数 · 非百分制</div>
+          </div>
+        </div>
+        <div class="quote-bar" id="repQuote"></div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">买后吃灰概率</div>
+          <div class="metric-num" id="repDust">0%</div>
+          <div class="metric-sub">结合真实用途与现役电脑</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">苹果生态爽感</div>
+          <div class="metric-num" id="repEcoScore">0%</div>
+          <div class="metric-sub">跨设备接力与投送体验</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">软件踩坑风险</div>
+          <div class="metric-num" id="repRisk">低</div>
+          <div class="metric-sub">兼容性与系统迁移阻力</div>
+        </div>
+      </div>
+
+      <div class="report-card">
+        <div class="report-card-head">
+          <span class="report-num">01</span>
+          <span class="report-card-title">最终定性 · <span id="repPersona"></span></span>
+        </div>
+        <p class="report-p" id="repSummary"></p>
+        <div class="kv-list">
+          <div class="kv-item">
+            <span>适配指数</span>
+            <strong id="repIndexLine"></strong>
+          </div>
+          <div class="kv-item">
+            <span>计划预算</span>
+            <strong id="repBudgetLine"></strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-card">
+        <div class="report-card-head">
+          <span class="report-num">02</span>
+          <span class="report-card-title">场景与痛点拆解</span>
+        </div>
+        <p class="report-p" id="repUsageAnalysis"></p>
+        <p class="report-p" id="repEcoAnalysis"></p>
+      </div>
+
+      <div class="report-card">
+        <div class="report-card-head">
+          <span class="report-num">03</span>
+          <span class="report-card-title">防踩坑选购建议</span>
+        </div>
+        <p class="report-p" id="repBuyAdvice"></p>
+        <div class="kv-list">
+          <div class="kv-item">
+            <span>核心用途</span>
+            <strong id="repUsageTag"></strong>
+          </div>
+          <div class="kv-item">
+            <span>移动频率</span>
+            <strong id="repMobTag"></strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-footer">
+        截图即可保存本报告 · 欢迎去评论区晒出你的适配指数<br />
+        数据仅在本地计算 · 仅供理性消费参考
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultState = {
+      budget: '',
+      eco: ['iphone'],
+      pcStatus: 'old_pc',
+      usage: 'office',
+      mobility: 'sometimes',
+      silence: 'mid',
+      tolerance: 'mid',
+      motivation: 'both'
+    };
+
+    let state = JSON.parse(JSON.stringify(defaultState));
+
+    const budgetInput = document.getElementById('budgetInput');
+    const submitBtn = document.getElementById('submitBtn');
+    const gateTip = document.getElementById('gateTip');
+    const formView = document.getElementById('formView');
+    const reportView = document.getElementById('reportView');
+
+    // 单选按钮逻辑
+    document.querySelectorAll('[data-single]').forEach(group => {
+      const key = group.dataset.single;
+      group.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('.option-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state[key] = btn.dataset.val;
+          updatePreview();
+        });
+      });
+    });
+
+    // 多选生态逻辑
+    const ecoGroup = document.getElementById('ecoGroup');
+    ecoGroup.querySelectorAll('.option-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.val;
+        if (val === 'none') {
+          state.eco = ['none'];
+        } else {
+          state.eco = state.eco.filter(v => v !== 'none');
+          if (state.eco.includes(val)) {
+            state.eco = state.eco.filter(v => v !== val);
+          } else {
+            state.eco.push(val);
+          }
+          if (state.eco.length === 0) state.eco = ['none'];
+        }
+        syncEcoUI();
+        updatePreview();
+      });
+    });
+
+    function syncEcoUI() {
+      ecoGroup.querySelectorAll('.option-btn').forEach(btn => {
+        btn.classList.toggle('active', state.eco.includes(btn.dataset.val));
+      });
+    }
+
+    // 预算输入监听
+    budgetInput.addEventListener('input', () => {
+      state.budget = budgetInput.value.trim();
+      updatePreview();
+    });
+
+    // 折叠面板
+    const accordion = document.getElementById('formulaAccordion');
+    accordion.querySelector('.accordion-header').addEventListener('click', () => {
+      accordion.classList.toggle('open');
+      accordion.querySelector('span').textContent = accordion.classList.contains('open') ? '−' : '+';
+    });
+
+    // 核心计算引擎
+    function calculate() {
+      const usageBase = {
+        office: 0.72,
+        study: 0.78,
+        dev: 1.15,
+        creative: 1.20,
+        gaming: 0.25,
+        legacy: 0.28
+      };
+
+      const mobDelta = {
+        desk: -0.10,
+        sometimes: 0.05,
+        daily: 0.14,
+        nomad: 0.18
+      };
+
+      const silenceDelta = { low: -0.05, mid: 0.05, high: 0.12 };
+      const tolDelta = { high: 0.08, mid: 0, low: -0.18 };
+      const motDelta = { prod: 0.10, both: 0.02, looks: -0.08, impulse: -0.18 };
+      const pcDelta = { no_pc: 0.12, old_pc: 0.06, has_win: -0.06, company_pc: -0.14 };
+
+      // 生态分
+      const ecoCount = state.eco.includes('none') ? 0 : state.eco.length;
+      const ecoBonus = ecoCount === 0 ? -0.10 : (ecoCount === 1 ? 0.06 : ecoCount === 2 ? 0.13 : 0.20);
+      const ecoPct = ecoCount === 0 ? 15 : Math.min(98, 45 + ecoCount * 18);
+
+      let score =
+        usageBase[state.usage] +
+        mobDelta[state.mobility] +
+        silenceDelta[state.silence] +
+        tolDelta[state.tolerance] +
+        motDelta[state.motivation] +
+        pcDelta[state.pcStatus] +
+        ecoBonus;
+
+      const budgetNum = Number(state.budget) || 0;
+      if (budgetNum > 0 && budgetNum < 4500) score -= 0.06;
+      if (budgetNum >= 14000 && (state.usage === 'office' || state.usage === 'study')) score -= 0.08;
+
+      score = Math.max(0.18, Math.min(1.48, score));
+
+      // 踩坑风险
+      let risk = '较低';
+      if (state.usage === 'gaming' || state.usage === 'legacy') {
+        risk = '极高';
+      } else if (state.tolerance === 'low') {
+        risk = '偏高';
+      } else if (state.usage === 'office' && state.tolerance === 'mid') {
+        risk = '中等';
+      }
+
+      // 吃灰概率
+      let dust = Math.round((1.35 - score) * 72);
+      if (state.pcStatus === 'company_pc') dust += 15;
+      if (state.motivation === 'impulse') dust += 12;
+      if (state.usage === 'dev' || state.usage === 'creative') dust -= 12;
+      dust = Math.max(6, Math.min(94, dust));
+
+      return {
+        score: Number(score.toFixed(2)),
+        ecoBonus,
+        ecoPct,
+        risk,
+        dust,
+        budgetNum
+      };
+    }
+
+    function updatePreview() {
+      const res = calculate();
+      const sign = res.ecoBonus >= 0 ? '+' : '';
+      document.getElementById('previewEco').textContent = `${sign}${res.ecoBonus.toFixed(2)}`;
+      document.getElementById('previewRisk').textContent = res.risk;
+
+      const valid = res.budgetNum >= 1000;
+      submitBtn.disabled = !valid;
+
+      if (valid) {
+        document.getElementById('previewScore').textContent = res.score.toFixed(2);
+        document.getElementById('previewDust').textContent = `${res.dust}%`;
+        gateTip.textContent = '预算已确认，点击下方解锁深度分析与防踩坑建议';
+        gateTip.style.color = '#60a5fa';
+      } else {
+        document.getElementById('previewScore').textContent = '—';
+        document.getElementById('previewDust').textContent = '填写预算后解锁';
+        gateTip.textContent = '填写购机预算（至少 1000 元）后，即可查看完整报告';
+        gateTip.style.color = '#f87171';
+      }
+    }
+
+    function renderReport() {
+      const res = calculate();
+      const s = res.score;
+
+      let badge, persona, quote, summary;
+      if (s < 0.55) {
+        badge = '强烈劝退';
+        persona = '钱包保卫战胜利者';
+        quote = '“你不是需要一台 MacBook，你只是需要有人替你省下这笔钱。”';
+        summary = '当前指数偏低。MacBook 的核心优势和你最真实的日常需求几乎错位，强行入手大概率会经历“折腾软件—装双系统—放在角落吃灰”的三部曲。省下这笔钱买台趁手的 Windows 本或干点别的，快乐得多。';
+      } else if (s < 0.85) {
+        badge = '谨慎入手';
+        persona = '颜值与理智拉扯大师';
+        quote = '“理性告诉你用不上，但眼睛和咖啡馆氛围感还在疯狂拉扯。”';
+        summary = '你并不刚需 MacBook 的算力，打动你的更多是轻薄、续航和质感。如果预算宽裕、纯为情绪价值买单完全没问题；但如果指望买了它就能突然变自律，建议先冷静一周，或直接考虑高性价比的二手/官翻 Air。';
+      } else if (s < 1.15) {
+        badge = '推荐入手';
+        persona = '苹果生态天选打工人';
+        quote = '“开盖即用、全天离电、静音优雅——这台电脑大概率会让你越用越香。”';
+        summary = '你的移动频率、生态设备和使用场景与 MacBook 高度契合。哪怕不做重度剪辑，光是不带充电器的安全感和零风扇噪音的安静体验，就已经能值回一大半票价了。';
+      } else {
+        badge = '闭眼冲';
+        persona = '顶级生产力回本机器';
+        quote = '“对你而言它不是消费品，而是能直接帮你省时间、赚回本的工具。”';
+        summary = '几乎所有维度都在为 MacBook 亮绿灯。类 Unix 环境或出色的媒体引擎能直接拉高你的日常效率，别在内存和硬盘容量上过度委屈自己，早买早享受、早用早回本。';
+      }
+
+      const usageMap = {
+        office: '文字 / PPT / 网页追剧',
+        study: '考研 / 考公 / 写论文',
+        dev: '编程 / 开发 / 终端运维',
+        creative: '视频剪辑 / 设计 / 音频',
+        gaming: '3A 大作 / 网游电竞',
+        legacy: '财务 / CAD / 政企网银'
+      };
+      const mobMap = {
+        desk: '几乎不带（常放桌上）',
+        sometimes: '每周 1~3 次',
+        daily: '几乎每天通勤背着',
+        nomad: '高频出差 / 咖啡馆'
+      };
+
+      const usageCopy = {
+        office: '你勾选了轻度办公与追剧场景。日常写文档、看剧 Mac 的屏幕和扬声器确实舒服，但请坦诚面对“买前生产力，买后爱奇艺”的风险——如果重度依赖超大 Excel 或复杂宏表格，macOS 的快捷键和性能表现会让你略感不适。',
+        study: '备考和写论文场景非常适合 MacBook 的安静和长续航，背去图书馆一整天不用抢插座，能省去很多烦躁。注意提前确认你们专业或学校论文排版软件有没有 Mac 版。',
+        dev: '开发与技术场景是 MacBook 的绝对主场。丝滑的终端、类 Unix 架构和极佳的续航，能让你把精力留在写代码而不是折腾环境上。',
+        creative: '剪辑、设计、音频类工作对色准、硬件编解码和离电性能要求极高，这正是 Apple Silicon 芯片的统治区，买它几乎不会后悔。',
+        gaming: '你在核心用途里勾选了游戏。醒醒吧朋友，买 MacBook 玩大型网游或 3A 约等于在沙漠里划船——同样预算买一台主流 Windows 游戏本，体验能甩它几条街。',
+        legacy: '财务软件、工业 CAD 或特定政企网银插件是 macOS 的重灾区。哪怕最后靠虚拟机勉强能跑，日常干活的割裂感也会把你折磨到怀疑人生，强烈建议留在 Windows 阵营。'
+      };
+
+      const ecoCopy = state.eco.includes('none')
+        ? '你目前没有其他苹果设备，MacBook 最迷人的“隔空投送、跨设备剪贴板、iPad 随航”等生态红利暂时享受不到，相当于买了一台只发挥 70% 功力的电脑。'
+        : `你已经拥有 ${state.eco.length} 件苹果生态设备。手机复制电脑粘贴、照片秒传、耳机无缝切换的爽感，是 Windows 阵营很难完全复制的隐性加分项。`;
+
+      let advice = '';
+      if (s < 0.55) {
+        advice = `按你 ${res.budgetNum} 元的预算，与其硬买 MacBook 吃灰或受罪，不如直接看同价位 Windows 轻薄本/全能本；如果实在馋苹果外观，买一台 iPad 搭配键盘追剧记笔记，立省一大半。`;
+      } else if (res.budgetNum < 6000) {
+        advice = `你的预算（${res.budgetNum} 元）买全新高配会比较吃紧。强烈建议关注教育优惠、国补或官方翻新/成色好的二手 MacBook Air，记住底线：优先选 16G 内存起步，千万别为了省几百块买 8G 老款。`;
+      } else if (res.budgetNum < 11000) {
+        advice = `你的预算（${res.budgetNum} 元）正落在最香的甜点区间！闭眼选 MacBook Air（16G/24G 内存 + 512G 硬盘起步）。除非你有高频 4K 多轨剪辑或本地大模型需求，否则根本不需要为 Pro 的重量和溢价买单。`;
+      } else {
+        advice = `你的预算（${res.budgetNum} 元）非常充裕。如果你是重度开发或创作，直接上 MacBook Pro（大内存版本），高刷 Mini-LED 屏幕和接口齐全度会让你爽飞；如果只是轻办公，买个高配 Air 剩下的钱留着吃顿好的，没必要为用不上的性能买单。`;
+      }
+
+      document.getElementById('repScore').textContent = s.toFixed(2);
+      document.getElementById('repBadge').textContent = badge;
+      document.getElementById('repQuote').textContent = quote;
+      document.getElementById('repDust').textContent = `${res.dust}%`;
+      document.getElementById('repEcoScore').textContent = `${res.ecoPct}%`;
+      document.getElementById('repRisk').textContent = res.risk;
+      document.getElementById('repPersona').textContent = persona;
+      document.getElementById('repSummary').textContent = summary;
+      document.getElementById('repIndexLine').textContent = `${s.toFixed(2)}（${badge}）`;
+      document.getElementById('repBudgetLine').textContent = `${res.budgetNum.toLocaleString()} 元`;
+      document.getElementById('repUsageAnalysis').textContent = usageCopy[state.usage];
+      document.getElementById('repEcoAnalysis').textContent = ecoCopy;
+      document.getElementById('repBuyAdvice').textContent = advice;
+      document.getElementById('repUsageTag').textContent = usageMap[state.usage];
+      document.getElementById('repMobTag').textContent = mobMap[state.mobility];
+
+      document.body.classList.add('report-mode');
+      formView.style.display = 'none';
+      reportView.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    submitBtn.addEventListener('click', renderReport);
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      document.body.classList.remove('report-mode');
+      reportView.style.display = 'none';
+      formView.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+
+    function resetAll() {
+      state = JSON.parse(JSON.stringify(defaultState));
+      budgetInput.value = '';
+      syncEcoUI();
+      document.querySelectorAll('[data-single]').forEach(group => {
+        const key = group.dataset.single;
+        group.querySelectorAll('.option-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.val === state[key]);
+        });
+      });
+      document.body.classList.remove('report-mode');
+      reportView.style.display = 'none';
+      formView.style.display = 'block';
+      updatePreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('resetBtn').addEventListener('click', resetAll);
+    document.getElementById('retestBtn').addEventListener('click', resetAll);
+
+    updatePreview();
+  </script>
+</body>
+</html>
